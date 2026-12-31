@@ -1,0 +1,126 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aqro Desk</title><meta name="claude:search" content="A small business desk for making quotes and invoices, tracking client projects and deadlines, and viewing monthly revenue charts. Blue Aqro-branded layout, also known as an invoice generator or mini CRM.">
+<style>
+:root{color-scheme:light;--b:#004aad;--r:#ed1c24;--ink:#0c1f3f;--bg:#f3f6fb;--w:#fff;--l:#d8e0ee}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 Outfit,system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:var(--b);display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 20px}header img{height:44px;margin-right:20px}
+nav button{background:none;color:#fff;border:0;border-bottom:3px solid transparent;border-radius:0}nav button.on{border-color:var(--r)}
+main{max-width:1060px;margin:auto;padding:20px}h1{font-size:28px;margin:0 0 16px}h2{font-size:18px;margin:26px 0 8px}
+button{font:inherit;cursor:pointer;background:var(--b);color:#fff;border:1px solid var(--b);border-radius:4px;padding:7px 14px}button.s{background:var(--w);color:var(--b);padding:3px 9px}
+input,select,textarea{font:inherit;width:100%;padding:7px;border:1px solid var(--l);border-radius:4px;background:var(--w)}label{display:block;font-size:13px}
+.g{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-bottom:12px}
+.k{border-top:3px solid var(--b);background:var(--w);padding:12px}.k b{display:block;font-size:26px}
+.t{overflow-x:auto;background:var(--w)}table{width:100%;border-collapse:collapse}td,th{padding:8px 10px;border-bottom:1px solid var(--l);text-align:left}.n{text-align:right}
+.c{display:flex;align-items:flex-end;gap:6px;height:220px;background:var(--w);padding:12px;overflow-x:auto}.c div{flex:1;min-width:40px;text-align:center;font-size:11px;height:100%;display:flex;flex-direction:column;justify-content:flex-end}.c i{background:var(--b);display:block}.c div:last-child i{background:var(--r)}
+.wa{color:#08763c;margin-right:6px}.late{color:var(--r);font-weight:600}
+#inv{background:#fff;color:#111827;max-width:794px;min-height:1110px;margin:12px 0;display:flex;flex-direction:column;font-family:Arimo,Arial,sans-serif}
+#inv .top{height:170px;display:flex;align-items:center;padding:0 75px;background:radial-gradient(ellipse 160px 210px at 62% 100%,#e84a52,#004aad00),#004aad}#inv img{height:82px}
+#inv .in{padding:28px 75px 24px;flex:1;display:flex;flex-direction:column}#inv h3{color:var(--b);font-size:30px;margin:0 0 20px}#inv small{display:block;color:#5b6478;font-weight:700}
+.meta,.who{display:grid;grid-template-columns:repeat(3,1fr);padding-bottom:22px;border-bottom:1px solid var(--l);margin-bottom:28px}.who{grid-template-columns:1fr 1fr;border:0;white-space:pre-line}.who u{display:block;font-weight:700;margin-bottom:12px}
+#inv .h{background:var(--b);color:#fff;font-size:13px}#inv .h th:first-child{border-radius:12px 0 0 12px}#inv .h th:last-child{border-radius:0 12px 12px 0}
+.tot{display:flex;justify-content:space-between;align-self:flex-end;width:340px;max-width:100%;background:var(--b);color:#fff;font-weight:700;font-size:19px;border-radius:14px;padding:12px 22px;margin:28px 0}
+#inv h4{color:var(--b);font-size:19px;margin:20px 0 4px}#inv .m{color:#5b6478;font-size:14px;margin:0}#inv footer{margin-top:auto;border-top:1px solid var(--l);padding-top:10px;font-size:12px;color:#5b6478}
+@page{size:A4;margin:0}
+@media print{header,.np{display:none!important}body{background:#fff}main{padding:0;max-width:none}#inv{margin:0 auto;min-height:100vh}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style><style>@media screen{
+header[hidden]{display:none}
+header{position:fixed;inset:0 auto 0 0;width:220px;flex-direction:column;flex-wrap:nowrap;align-items:stretch;padding:22px 14px;gap:22px;overflow-y:auto;z-index:2}
+header img{height:auto;width:130px;margin:0 8px}nav{display:flex;flex-direction:column;gap:2px}
+nav button{text-align:left;border:0;border-radius:8px;padding:10px 12px}nav button:hover{background:#ffffff1f}nav button.on{background:#fff;color:var(--b);font-weight:600}
+main{max-width:1180px;margin:0;padding:32px}header:not([hidden])~main{margin-left:220px}
+h1{margin-bottom:20px}h2{margin:32px 0 10px}
+button{border-radius:8px}input,select,textarea{border-radius:8px;padding:9px 11px}textarea{min-height:64px}label{color:#53627f}
+details{background:#fff;border:1px solid var(--l);border-radius:12px;margin-bottom:8px}
+summary{cursor:pointer;list-style:none;display:inline-block;margin:12px;background:var(--b);color:#fff;border-radius:8px;padding:8px 16px}
+details form{padding:4px 16px 16px}
+.li{grid-template-columns:repeat(4,1fr) auto;align-items:end;border-top:1px solid var(--l);padding-top:10px}
+.bar{display:flex;justify-content:space-between;gap:10px;margin-top:12px}
+.k{border:1px solid var(--l);border-radius:12px;padding:16px}.k b{margin-top:6px}
+.t,.c{border:1px solid var(--l);border-radius:12px}
+.t th{background:#eaf0fa;font-size:13px;color:#53627f}.t td{vertical-align:middle;padding:12px}.t tr:last-child td{border-bottom:0}.t tr:hover td{background:#f8faff}
+.t td:last-child{white-space:nowrap;text-align:right;width:1%}
+.t button.s,.wa{display:inline-block;background:#fff;border:1px solid var(--l);border-radius:6px;font-size:13px;line-height:20px;padding:4px 10px;margin:0 0 0 4px;text-decoration:none}
+.t button.s:hover{border-color:var(--b)}.t button[data-a=del]{color:#c3141b}.wa{color:#08763c;border-color:#b9dfc9}
+}
+@media screen and (max-width:760px){
+header{position:static;width:auto;flex-direction:row;align-items:center;gap:8px;padding:8px;overflow-x:auto}header img{width:76px;margin:0}nav{flex-direction:row}nav button{white-space:nowrap}
+header:not([hidden])~main{margin-left:0}main{padding:16px}.li{grid-template-columns:1fr 1fr}}
+</style></head><body>
+<header><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXoAAACMCAIAAAD9fvV3AAAsUUlEQVR42u1dd3xUVfY/9773pmeSTHpPSKEFQosUQQRFRNRdFVHBgqKurm0t67pW1LWtIvpb17prWetiR7GuCkjvJdQEEtL7ZCYzk5lX7v39MYDsgmRm3puScL+ffPjw+RDue+/ce773nHPvOQehmR9BkEAo2P9Bgxsfgn6Augf2/kJBPlzbxx8zPg31zcL1GqpFxnByADMRMDAwRAa81oZMmM2WvoBjP1Nbe+fYSaGUrWQGZt0wMDAwMLphYGBgdMPAwMDA6IaBgYHRDQMDA6MbBgYGBkY3DAwMfQA8E0FfBssxYWDWDQMDA0Ow1k2AuX8skzMEsLxKBmbdMDAwMDC6YWBgYHTDwMDAwOiGgYGB0Q0DAwOjGwYGBgZGNwwMDIxuGBgYGBjdMDAwMLphYGA4uaAyRTNmkxdiNkGApXswMOuGgeGEHKlX19ye5xjPMmhUgIJlG/ZvshFlunxHu9Uk0JBmmufwrlonS+RlQHDOx/3xu5gzpTUUqva7MaMbZt0wMAQC5g0xqAaL3TAwMDC6YWBgYHTDwMDAwOiGgYGB0Q0DAwOjGyYCBgYGRjcMDAz9Cv8PbAURioJAaPMAAAAASUVORK5CYII=" alt="Aqro"><nav></nav></header><main></main>
+<script>
+const KEY='aqro-desk';const SET={name:'Aqro Headquarters',address:'Thiruvalluvar street, Rammorthy nagar,\nVilangudi, Madurai - 625018',email:'ceo@aqro.in',phone:'+91 8608378900',web:'www.aqro.in',bank:''},SV=['Creatives','Web Development','App Development','AI Video Production'];
+const fix=d=>{d.quotes=d.quotes||[];for(const k in SET)if(!d.set[k]||(k==='name'&&d.set[k]==='Aqro'))d.set[k]=SET[k];return d};
+let D={invoices:[],quotes:[],projects:[],clients:[],set:{...SET}};
+try{D=JSON.parse(localStorage.getItem(KEY))||D}catch(e){}
+fix(D);
+const KINDS=['invoices','quotes','projects','clients','packages','leads','tasks'];KINDS.forEach(k=>D[k]=D[k]||[]);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){say('Could not save in this browser.')}};
+const wa=(phone,msg)=>{let n=String(phone||'').replace(/\D/g,'').replace(/^0/,'');if(!n)return '';if(n.length===10)n='91'+n;return `<a class="wa" target="_blank" rel="noopener" href="https://wa.me/${n}?text=${encodeURIComponent(msg)}">WhatsApp</a> `};
+const phoneOf=name=>D.clients.find(c=>c.name===name)?.phone;
+const say=t=>{let d=document.querySelector('#say');if(!d){d=document.body.appendChild(document.createElement('p'));d.id='say';d.className='np';d.style.cssText='position:fixed;left:16px;right:16px;bottom:calc(12px + env(safe-area-inset-bottom,0px));background:#0c1f3f;color:#fff;padding:12px'}d.textContent=t;d.hidden=false;clearTimeout(say.t);say.t=setTimeout(()=>d.hidden=true,4000)};
+const $=s=>document.querySelector(s),M=$('main');
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const inr=v=>'₹'+Number(v||0).toLocaleString('en-IN',{maximumFractionDigits:2});
+const day=(d=new Date())=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const amt=x=>(x.qty??1)*x.rate,total=i=>i.items.reduce((a,x)=>a+amt(x),0);
+const nice=d=>d?new Date(d+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'}):'';
+const left=d=>Math.round((new Date(d)-new Date(day()))/864e5);
+const due=p=>{if(p.status==='Completed')return 'Done';if(!p.deadline)return '';const n=left(p.deadline);return n<0?`<span class="late">${-n} days overdue</span>`:n?`${n} days left`:'<span class="late">Due today</span>'};
+const table=(h,rows,empty)=>rows.length?`<div class="t"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.join('')}</table></div>`:`<p>${empty}</p>`;
+const acts=(k,id)=>`<button class="s" data-a="edit" data-k="${k}" data-id="${id}">Edit</button> <button class="s" data-a="del" data-k="${k}" data-id="${id}">Delete</button>`;
+const field=([k,l,t],v)=>`<label>${l}${Array.isArray(t)?`<select name="${k}">${t.map(o=>`<option${o==v?' selected':''}>${esc(o)}</option>`).join('')}</select>`:t==='area'?`<textarea name="${k}">${esc(v)}</textarea>`:`<input name="${k}" type="${t||'text'}" value="${esc(v)}" ${k==='name'||k==='client'?'required':''}>`}</label>`;
+const F={
+clients:[['name','Company name'],['contact','Contact person'],['phone','Phone','tel'],['email','Email','email'],['address','Address','area']],
+projects:[['name','Project'],['client','Client'],['value','Value (₹)','number'],['deadline','Deadline','date'],['status','Status',['Not started','In progress','Client review','On hold','Completed']],['notes','Details','area']],
+packages:[['name','Package name'],['service','Service',SV],['dur','Duration'],['amount','Price (₹)','number']],
+leads:[['name','Company or person'],['phone','Phone','tel'],['service','Service',SV],['value','Expected value (₹)','number'],['stage','Stage',['Enquiry','Quote sent','Follow-up','Won','Lost']],['next','Next follow-up','date'],['notes','Notes','area']],
+tasks:[['name','Task or milestone'],['type','Type',['Task','Milestone']],['project','Project',[]],['who','Assigned to'],['deadline','Due date','date'],['status','Status',['To do','In progress','Completed']]],
+set:[['name','Company name'],['address','Address','area'],['email','Email'],['phone','Phone'],['web','Website'],['bank','Bank / UPI details','area']]};
+let pending,tab='Dashboard',edit=null,view=null;
+
+function projRows(list){return list.sort((a,b)=>(a.deadline||'9999').localeCompare(b.deadline||'9999')).map(p=>`<tr><td><b>${esc(p.name)}</b><br>${esc(p.notes)}</td><td>${esc(p.client)}</td><td>${esc(p.status)}</td><td>${esc(p.deadline)}<br>${due(p)}</td><td class="n">${inr(p.value)}</td><td>${acts('projects',p.id)}</td></tr>`)}
+const PH=['Project','Client','Status','Deadline','Value',''];
+
+const taskRows=l=>l.sort((a,b)=>(a.deadline||'9999').localeCompare(b.deadline||'9999')).map(t=>`<tr><td><b>${esc(t.name)}</b><br>${esc(t.type)}</td><td>${esc(t.project)}</td><td>${esc(t.who)}</td><td>${esc(t.status)}</td><td>${nice(t.deadline)}<br>${due(t)}</td><td>${acts('tasks',t.id)}</td></tr>`),TH=['Task','Project','Assigned to','Status','Due',''];
+function extra(){if(tab==='Packages')return list('packages','Packages',['Package','Service','Duration','Price',''],D.packages.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.service)}</td><td>${esc(p.dur)}</td><td>${inr(p.amount)}</td><td>${acts('packages',p.id)}</td></tr>`));
+if(tab==='Tasks'){F.tasks[2][2]=[...D.projects.map(p=>p.name),'General'];return list('tasks','Tasks',TH,taskRows([...D.tasks]))}
+const st=F.leads[4][2];return `<p>${st.map(x=>`${x}: <b>${D.leads.filter(l=>l.stage===x).length}</b>`).join(' &nbsp; ')}</p>`+list('leads','Leads',['Lead','Service','Value','Stage','Follow-up',''],[...D.leads].sort((a,b)=>st.indexOf(a.stage)-st.indexOf(b.stage)).map(l=>`<tr><td><b>${esc(l.name)}</b><br>${esc(l.notes)}</td><td>${esc(l.service)}</td><td>${inr(l.value)}</td><td>${esc(l.stage)}</td><td>${nice(l.next)}</td><td>${wa(l.phone,`Hi ${l.name}, this is Aqro. Following up on your ${l.service} enquiry. Shall we take it forward?`)}${acts('leads',l.id)}</td></tr>`))}
+function dash(){const now=new Date(),ms=[...Array(12)].map((_,i)=>{const d=new Date(now.getFullYear(),now.getMonth()-11+i,1),k=day(d).slice(0,7);return{l:d.toLocaleString('en-IN',{month:'short',year:'2-digit'}),v:D.invoices.filter(x=>x.status==='Paid'&&(x.paidOn||'').startsWith(k)).reduce((a,x)=>a+total(x),0)}}),max=Math.max(1,...ms.map(m=>m.v)),open=D.projects.filter(p=>p.status!=='Completed');
+return `<h1>Dashboard</h1><div class="g">${[['Revenue this month',inr(ms[11].v)],['Revenue, last 12 months',inr(ms.reduce((a,m)=>a+m.v,0))],['Unpaid invoices',inr(D.invoices.filter(x=>x.status!=='Paid').reduce((a,x)=>a+total(x),0))],['Ongoing projects',open.length]].map(([l,v])=>`<div class="k">${l}<b>${v}</b></div>`).join('')}</div>
+<h2>Monthly revenue (paid invoices)</h2><div class="c">${ms.map(m=>`<div>${m.v?inr(Math.round(m.v)):''}<i style="height:${m.v/max*75}%"></i>${m.l}</div>`).join('')}</div>
+<h2>Open tasks</h2>${table(TH,taskRows(D.tasks.filter(t=>t.status!=='Completed')),'No open tasks.')}<h2>Upcoming deadlines</h2>${table(PH,projRows(open),'No ongoing projects. Add one under Projects.')}`}
+
+function list(k,title,head,rows){const e=D[k].find(x=>x.id===edit)||{};return `<h1>${title}</h1><details${e.id?' open':''}><summary>${e.id?'Editing':'+ New '+k.slice(0,-1)}</summary><form data-f="${k}"><div class="g">${F[k].map(f=>field(f,e[f[0]])).join('')}</div><button>${e.id?'Save changes':'Add '+k.slice(0,-1)}</button></form></details><h2>All ${k}</h2>${table(head,rows,`No ${k} yet.`)}`}
+
+const line=(x={service:SV[0],desc:'',dur:'',rate:''})=>`<div class="g li">${field(['service','Service',SV],x.service)}<label>Item (optional)<input class="d" value="${esc(x.desc)}"></label><label>Duration<input class="u" value="${esc(x.dur)}" placeholder="~40 Seconds"></label><label>Amount (₹)<input class="p" type="number" min="0" step="any" value="${x.rate===''?'':amt(x)}" required></label><button type="button" class="s" data-a="rm">Remove line</button></div>`;
+const nextNo=k=>k==='quotes'?'Q-'+(Math.max(100,...D.quotes.map(i=>parseInt(i.no.slice(2))||0))+1):String(Math.max(111,...D.invoices.map(i=>parseInt(i.no)||0))+1);
+function docs(k){const q=k==='quotes',w=q?'quote':'invoice',e=D[k].find(x=>x.id===edit),v=e||{no:nextNo(k),date:day(),due:q?'15 days from date':'On receipt',status:q?'Sent':'Unpaid',items:[undefined]};
+return `<h1>${q?'Quotes':'Invoices'}</h1><details${e?' open':''}><summary>${e?'Editing '+esc(e.no):'+ New '+w}</summary><form data-f="${k}"><div class="g">${[['no',q?'Quote number':'Invoice number'],['client','Client'],['date','Date','date'],['due',q?'Valid for':'Due'],['status','Status',q?['Sent','Accepted','Declined']:['Unpaid','Paid']],...(q?[]:[['paidOn','Paid on','date']]),['note','Note on the document (optional)','area']].map(f=>field(f,v[f[0]])).join('')}</div><div id="lines">${v.items.map(line).join('')}</div><div class="bar"><button type="button" class="s" data-a="line">Add line</button>${D.packages.length?`<label>Add a saved package<select id="pk"><option value="">Choose</option>${D.packages.map(p=>`<option value="${p.id}">${esc(p.name)} (${inr(p.amount)})</option>`).join('')}</select></label>`:''} <button>${e?'Save changes':'Create '+w}</button></div></form></details><h2>All ${k}</h2>${table(['Number','Client','Date','Total','Status',''],D[k].map(i=>`<tr><td>${esc(i.no)}</td><td>${esc(i.client)}</td><td>${nice(i.date)}</td><td class="n">${inr(total(i))}</td><td>${esc(i.status)}</td><td>${(q?i.status==='Sent':i.status!=='Paid')?wa(phoneOf(i.client),q?`Hi, following up on Aqro quote ${i.no} for ${inr(total(i))}. Any questions?`:`Hi, a gentle reminder that Aqro invoice ${i.no} for ${inr(total(i))}, dated ${nice(i.date)}, is pending. Thank you!`):''}<button class="s" data-a="view" data-k="${k}" data-id="${i.id}">View</button> ${q?`<button class="s" data-a="conv" data-id="${i.id}">Make invoice</button> `:''}${acts(k,i.id)}</td></tr>`).reverse(),`No ${k} yet.`)}`}
+
+function sheet(i,q){const s=D.set,c=D.clients.find(x=>x.name===i.client)||{},w=q?'Quotation':'Invoice',note=i.note||(i.items.some(x=>x.service===SV[3])?'Above generation costs include all the AI credits, editing and prompting charges.':'');
+return `<p class="np">To save as PDF, use Export → PDF on this page’s menu. <button class="s" data-a="back">Back</button></p><div id="inv"><div class="top"><img src="${$('header img').src}" alt="Aqro"></div><div class="in"><h3>${w}</h3><div class="meta"><div><small>${q?'QUOTE':'INVOICE'} NO</small>${esc(i.no)}</div><div><small>DATE</small>${nice(i.date)}</div><div><small>${q?'VALID FOR':'DUE'}</small>${esc(i.due)}</div></div>
+<div class="who"><div><u>FROM</u>${esc([s.name+',',s.address,s.web].join('\n'))}</div><div><u>${q?'PREPARED FOR':'BILLED TO'}</u>${esc([c.contact,i.client,c.address].filter(Boolean).join('\n'))}</div></div>
+<table><tr class="h"><th>ITEM</th><th>DURATION</th><th class="n">SUBTOTAL</th></tr>${i.items.map(x=>`<tr><td>${esc(x.desc||x.service)}</td><td>${esc(x.dur)}</td><td class="n">${inr(amt(x))}</td></tr>`).join('')}</table>
+<div class="tot"><span>TOTAL :</span><span>${inr(total(i))}</span></div><p>${esc(note)}</p>${!q&&s.bank?`<p><b>Payment details</b><br>${esc(s.bank)}</p>`:''}
+<h4>THANK YOU FOR YOUR BUSINESS.</h4><p class="m">If you have any questions, please contact us at ${esc(s.email)} or ${esc(s.phone)}</p><footer>Aqro &nbsp;|&nbsp; ${esc(s.web)} &nbsp;|&nbsp; ${esc(s.email)} &nbsp;|&nbsp; ${esc(s.phone)}</footer></div></div>`}
+
+function draw(){$('nav').innerHTML=['Dashboard','Leads','Quotes','Invoices','Projects','Tasks','Clients','Packages','Settings'].map(t=>`<button class="${t===tab?'on':''}" data-a="tab" data-id="${t}">${t}</button>`).join('');
+const vk=D.quotes.some(x=>x.id===view)?'quotes':'invoices',inv=D[vk].find(x=>x.id===view);
+M.innerHTML=inv?sheet(inv,vk==='quotes'):tab==='Dashboard'?dash():['Leads','Tasks','Packages'].includes(tab)?extra():tab==='Invoices'?docs('invoices'):tab==='Quotes'?docs('quotes'):tab==='Projects'?list('projects','Projects',PH,projRows([...D.projects])):tab==='Clients'?list('clients','Clients',['Company','Contact','Phone','Email',''],D.clients.map(c=>`<tr><td>${esc(c.name)}</td><td>${esc(c.contact)}</td><td>${esc(c.phone)}</td><td>${esc(c.email)}</td><td>${acts('clients',c.id)}</td></tr>`)):`<h1>Settings</h1><form data-f="set"><div class="g">${F.set.map(f=>field(f,D.set[f[0]])).join('')}</div><button>Save details</button></form><h2>Backup</h2><p>Preview copy: data stays in this browser. Team login works only on your Vercel site.</p><button data-a="export">Show backup text</button> <textarea id="bk" rows="5" readonly hidden></textarea> <button id="go" data-a="restore" hidden>Replace current data with this file</button> <label>Restore from a backup<input type="file" id="imp" accept=".json"></label>`}
+
+document.onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const{a,k,id}=b.dataset;
+if(a==='line')return $('#lines').insertAdjacentHTML('beforeend',line());
+if(a==='rm'){if(document.querySelectorAll('.li').length>1)b.closest('.li').remove();return}
+if(a==='conv'){const q=D.quotes.find(x=>x.id===id);if(D.invoices.some(x=>x.from===id))return say('This quote already has an invoice.');q.status='Accepted';D.invoices.push({...q,id:crypto.randomUUID(),from:id,no:nextNo('invoices'),date:day(),due:'On receipt',status:'Unpaid',paidOn:''});save();tab='Invoices';edit=null;return draw()}
+if(a==='login')return db.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin}});
+if(a==='logout')return db.auth.signOut().then(()=>location.reload());
+if(a==='restore'){D=fix(pending);save();return draw()}
+if(a==='export'){const t=$('#bk');t.hidden=false;t.value=JSON.stringify(D);t.select();return say('Copy this text and save it as a .json file.')}
+if(a==='tab'){tab=id;edit=view=null}else if(a==='view')view=id;else if(a==='back')view=null;else if(a==='edit'){edit=id;tab=k[0].toUpperCase()+k.slice(1)}else if(a==='del'){if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Click again to delete';return}D[k]=D[k].filter(x=>x.id!==id);edit=null;save()}
+draw();scrollTo(0,0)};
+document.onsubmit=e=>{e.preventDefault();const f=e.target,k=f.dataset.f,o=Object.fromEntries(new FormData(f));
+if(k==='set')D.set=o;else{if(k==='invoices'||k==='quotes'){o.items=[...f.querySelectorAll('.li')].map(r=>({service:r.querySelector('select').value,desc:r.querySelector('.d').value,dur:r.querySelector('.u').value,rate:+r.querySelector('.p').value}));if(k==='invoices')o.paidOn=o.status==='Paid'?o.paidOn||day():''}
+o.id=edit||crypto.randomUUID();const old=D[k].find(x=>x.id===o.id);if(old?.from)o.from=old.from;const i=D[k].findIndex(x=>x.id===o.id);i<0?D[k].push(o):D[k][i]=o}
+edit=null;save();draw()};
+document.onchange=async e=>{if(e.target.id==='pk'){const p=D.packages.find(x=>x.id===e.target.value);if(!p)return;const r=[...document.querySelectorAll('.li')];if(r.length===1&&!r[0].querySelector('.p').value)r[0].remove();$('#lines').insertAdjacentHTML('beforeend',line({service:p.service,desc:p.name,dur:p.dur,rate:+p.amount||0}));e.target.value='';return}if(e.target.id!=='imp')return;try{const n=JSON.parse(await e.target.files[0].text());if(!n.invoices||!n.projects||!n.clients||!n.set)throw 0;pending=n;$('#go').hidden=false}catch(x){say('That file is not an Aqro backup.')}};
+draw();
+</script></body></html>
