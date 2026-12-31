@@ -64,7 +64,7 @@ fix(D);
 const cfg=window.AQRO_CONFIG||{};
 const hasCloud=Boolean(window.supabase&&cfg.supabaseUrl&&cfg.supabaseAnonKey&&!cfg.supabaseUrl.includes('YOUR_SUPABASE_URL')&&!cfg.supabaseAnonKey.includes('YOUR_SUPABASE_ANON_KEY'));
 const db=hasCloud?window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey):null;
-let authState={ready:!hasCloud,user:null,allowed:false,denied:false,err:'',lastBy:'',lastAt:''};
+let authState={ready:!hasCloud,user:null,allowed:false,denied:false,err:'',lastBy:'',lastAt:'',showLogin:false};
 const uname=e=>String(e||'').replace(/@aqro\.local$/i,'');
 const toEmail=u=>{const s=String(u||'').trim().toLowerCase();return s.includes('@')?s:`${s}@aqro.local`};
 
@@ -118,11 +118,11 @@ return `<p class="np">To save as PDF, use Export → PDF on this page’s menu. 
 <div class="tot"><span>TOTAL :</span><span>${inr(total(i))}</span></div><p>${esc(note)}</p>${!q&&s.bank?`<p><b>Payment details</b><br>${esc(s.bank)}</p>`:''}
 <h4>THANK YOU FOR YOUR BUSINESS.</h4><p class="m">If you have any questions, please contact us at ${esc(s.email)} or ${esc(s.phone)}</p><footer>Aqro &nbsp;|&nbsp; ${esc(s.web)} &nbsp;|&nbsp; ${esc(s.email)} &nbsp;|&nbsp; ${esc(s.phone)}</footer></div></div>`}
 
-function drawAcct(){const el=$('#acct');if(!hasCloud||!authState.allowed){el.hidden=true;return}el.hidden=false;const who=uname(authState.user?.email||'');const upd=authState.lastBy?`Synced by ${esc(uname(authState.lastBy))}`:'Team sync active';el.innerHTML=`<div><b>${esc(who)}</b><br>${upd}</div><button type="button" class="s" data-a="logout">Sign out</button>`}
+function drawAcct(){const el=$('#acct');el.hidden=false;if(!hasCloud){el.innerHTML=`<div>Preview mode</div><button type="button" class="s" data-a="openlogin">Team Login</button>`;return}if(!authState.allowed){el.hidden=true;return}const who=uname(authState.user?.email||'');const upd=authState.lastBy?`Synced by ${esc(uname(authState.lastBy))}`:'Team sync active';el.innerHTML=`<div><b>${esc(who)}</b><br>${upd}</div><button type="button" class="s" data-a="logout">Sign out</button>`}
 
 function draw(){
 if(hasCloud&&!authState.ready){$('header').hidden=true;M.innerHTML=`<div class="auth-box"><img src="${$('header img').src}" alt="Aqro"><h2>Loading Aqro Desk...</h2></div>`;return}
-if(hasCloud&&!authState.user){$('header').hidden=true;M.innerHTML=`<div class="auth-box"><img src="${$('header img').src}" alt="Aqro"><h2>Sign in to Aqro Desk</h2><p>Enter your team username and password to view and update shared data.</p><form data-f="login"><label>Username<input name="user" autocomplete="username" required placeholder="e.g. sujith"></label><label>Password<input name="pass" type="password" autocomplete="current-password" required></label>${authState.err?`<p class="auth-err">${esc(authState.err)}</p>`:''}<button>Sign in</button></form></div>`;return}
+if((hasCloud&&!authState.user)||authState.showLogin){$('header').hidden=true;M.innerHTML=`<div class="auth-box"><img src="${$('header img').src}" alt="Aqro"><h2>Sign in to Aqro Desk</h2><p>Enter your team username and password to view and update shared data.</p><form data-f="login"><label>Username<input name="user" autocomplete="username" required placeholder="e.g. sujith"></label><label>Password<input name="pass" type="password" autocomplete="current-password" required></label>${authState.err?`<p class="auth-err">${esc(authState.err)}</p>`:''}<button>Sign in</button>${!hasCloud?`<button type="button" class="s" data-a="closelogin" style="margin-top:8px">Back to preview</button>`:''}</form></div>`;return}
 if(hasCloud&&authState.denied){$('header').hidden=true;M.innerHTML=`<div class="auth-box"><img src="${$('header img').src}" alt="Aqro"><h2>Access Denied</h2><p><b>${esc(uname(authState.user.email))}</b> is not in the allowed team list (max 6 users). Ask an admin to add it in Supabase.</p><button data-a="logout">Use another account</button></div>`;return}
 $('header').hidden=false;drawAcct();
 $('nav').innerHTML=['Dashboard','Leads','Quotes','Invoices','Projects','Tasks','Clients','Packages','Settings'].map(t=>`<button class="${t===tab?'on':''}" data-a="tab" data-id="${t}">${t}</button>`).join('');
@@ -159,6 +159,8 @@ document.onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const{a,k
 if(a==='line')return $('#lines').insertAdjacentHTML('beforeend',line());
 if(a==='rm'){if(document.querySelectorAll('.li').length>1)b.closest('.li').remove();return}
 if(a==='conv'){const q=D.quotes.find(x=>x.id===id);if(D.invoices.some(x=>x.from===id))return say('This quote already has an invoice.');q.status='Accepted';D.invoices.push({...q,id:crypto.randomUUID(),from:id,no:nextNo('invoices'),date:day(),due:'On receipt',status:'Unpaid',paidOn:''});save();tab='Invoices';edit=null;return draw()}
+if(a==='openlogin'){authState.showLogin=true;authState.err='';return draw()}
+if(a==='closelogin'){authState.showLogin=false;authState.err='';return draw()}
 if(a==='login')return db?.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin}});
 if(a==='logout')return db?.auth.signOut().then(()=>location.reload());
 if(a==='restore'){D=fix(pending);save();return draw()}
@@ -166,7 +168,7 @@ if(a==='export'){const t=$('#bk');t.hidden=false;t.value=JSON.stringify(D);t.sel
 if(a==='tab'){tab=id;edit=view=null}else if(a==='view')view=id;else if(a==='back')view=null;else if(a==='edit'){edit=id;tab=k[0].toUpperCase()+k.slice(1)}else if(a==='del'){if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Click again to delete';return}D[k]=D[k].filter(x=>x.id!==id);edit=null;save()}
 draw();scrollTo(0,0)};
 document.onsubmit=async e=>{e.preventDefault();const f=e.target,k=f.dataset.f,o=Object.fromEntries(new FormData(f));
-if(k==='login'){authState.err='';const{error}=await db.auth.signInWithPassword({email:toEmail(o.user),password:o.pass});if(error){authState.err=error.message;draw()}return}
+if(k==='login'){if(!db){authState.err='Supabase is not configured yet. Add your Supabase URL and anon key in config.js to enable team login.';return draw()}authState.err='';const{error}=await db.auth.signInWithPassword({email:toEmail(o.user),password:o.pass});if(error){authState.err=error.message;draw()}return}
 if(k==='set')D.set=o;else{if(k==='invoices'||k==='quotes'){o.items=[...f.querySelectorAll('.li')].map(r=>({service:r.querySelector('select').value,desc:r.querySelector('.d').value,dur:r.querySelector('.u').value,rate:+r.querySelector('.p').value}));if(k==='invoices')o.paidOn=o.status==='Paid'?o.paidOn||day():''}
 o.id=edit||crypto.randomUUID();const old=D[k].find(x=>x.id===o.id);if(old?.from)o.from=old.from;const i=D[k].findIndex(x=>x.id===o.id);i<0?D[k].push(o):D[k][i]=o}
 edit=null;save();draw()};
