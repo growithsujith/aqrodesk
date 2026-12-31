@@ -12,6 +12,10 @@ input,select,textarea{font:inherit;width:100%;padding:7px;border:1px solid var(-
 .t{overflow-x:auto;background:var(--w)}table{width:100%;border-collapse:collapse}td,th{padding:8px 10px;border-bottom:1px solid var(--l);text-align:left}.n{text-align:right}
 .c{display:flex;align-items:flex-end;gap:6px;height:220px;background:var(--w);padding:12px;overflow-x:auto}.c div{flex:1;min-width:40px;text-align:center;font-size:11px;height:100%;display:flex;flex-direction:column;justify-content:flex-end}.c i{background:var(--b);display:block}.c div:last-child i{background:var(--r)}
 .wa{color:#08763c;margin-right:6px}.late{color:var(--r);font-weight:600}
+.auth-box{max-width:420px;margin:80px auto;background:var(--w);border:1px solid var(--l);border-radius:14px;padding:32px;text-align:center}
+.auth-box img{height:48px;margin-bottom:16px}.auth-box p{color:#53627f;margin:0 0 20px}
+.acct{margin-top:auto;padding:12px 8px 0;border-top:1px solid #ffffff26;color:#dbeafe;font-size:12px;display:flex;flex-direction:column;gap:8px;word-break:break-word}
+.acct button{background:#ffffff1f;border-color:#ffffff33;color:#fff;width:100%}
 #inv{background:#fff;color:#111827;max-width:794px;min-height:1110px;margin:12px 0;display:flex;flex-direction:column;font-family:Arimo,Arial,sans-serif}
 #inv .top{height:170px;display:flex;align-items:center;padding:0 75px;background:radial-gradient(ellipse 160px 210px at 62% 100%,#e84a52,#004aad00),#004aad}#inv img{height:82px}
 #inv .in{padding:28px 75px 24px;flex:1;display:flex;flex-direction:column}#inv h3{color:var(--b);font-size:30px;margin:0 0 20px}#inv small{display:block;color:#5b6478;font-weight:700}
@@ -43,20 +47,28 @@ details form{padding:4px 16px 16px}
 }
 @media screen and (max-width:760px){
 header{position:static;width:auto;flex-direction:row;align-items:center;gap:8px;padding:8px;overflow-x:auto}header img{width:76px;margin:0}nav{flex-direction:row}nav button{white-space:nowrap}
-header:not([hidden])~main{margin-left:0}main{padding:16px}.li{grid-template-columns:1fr 1fr}}
+header:not([hidden])~main{margin-left:0}main{padding:16px}.li{grid-template-columns:1fr 1fr}.acct{margin-top:0;border-top:0;padding:0;flex-direction:row;align-items:center}}
 </style></head><body>
-<header><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXoAAACMCAIAAAD9fvV3AAAsUUlEQVR42u1dd3xUVfY/9773pmeSTHpPSKEFQosUQQRFRNRdFVHBgqKurm0t67pW1LWtIvpb17prWetiR7GuCkjvJdQEEtL7ZCYzk5lX7v39MYDsgmRm3puScL+ffPjw+RDue+/ce773nHPvOQehmR9BkEAo2P9Bgxsfgn6Augf2/kJBPlzbxx8zPg31zcL1GqpFxnByADMRMDAwRAa81oZMmM2WvoBjP1Nbe+fYSaGUrWQGZt0wMDAwMLphYGBgdMPAwMDA6IaBgYHRDQMDA6MbBgYGBkY3DAwMfQA8E0FfBssxYWDWDQMDA0Ow1k2AuX8skzMEsLxKBmbdMDAwMDC6YWBgYHTDwMDAwOiGgYGB0Q0DAwOjGwYGBgZGNwwMDIxuGBgYGBjdMDAwMLphYGA4uaAyRTNmkxdiNkGApXswMOuGgeGEHKlX19ye5xjPMmhUgIJlG/ZvshFlunxHu9Uk0JBmmufwrlonS+RlQHDOx/3xu5gzpTUUqva7MaMbZt0wMAQC5g0xqAaL3TAwMDC6YWBgYHTDwMDAwOiGgYGB0Q0DAwOjGyYCBgYGRjcMDAz9Cv8PbAURioJAaPMAAAAASUVORK5CYII=" alt="Aqro"><nav></nav></header><main></main>
+<header><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXoAAACMCAIAAAD9fvV3AAAsUUlEQVR42u1dd3xUVfY/9773pmeSTHpPSKEFQosUQQRFRNRdFVHBgqKurm0t67pW1LWtIvpb17prWetiR7GuCkjvJdQEEtL7ZCYzk5lX7v39MYDsgmRm3puScL+ffPjw+RDue+/ce773nHPvOQehmR9BkEAo2P9Bgxsfgn6Augf2/kJBPlzbxx8zPg31zcL1GqpFxnByADMRMDAwRAa81oZMmM2WvoBjP1Nbe+fYSaGUrWQGZt0wMDAwMLphYGBgdMPAwMDA6IaBgYHRDQMDA6MbBgYGBkY3DAwMfQA8E0FfBssxYWDWDQMDA0Ow1k2AuX8skzMEsLxKBmbdMDAwMDC6YWBgYHTDwMDAwOiGgYGB0Q0DAwOjGwYGBgZGNwwMDIxuGBgYGBjdMDAwMLphYGA4uaAyRTNmkxdiNkGApXswMOuGgeGEHKlX19ye5xjPMmhUgIJlG/ZvshFlunxHu9Uk0JBmmufwrlonS+RlQHDOx/3xu5gzpTUUqva7MaMbZt0wMAQC5g0xqAaL3TAwMDC6YWBgYHTDwMDAwOiGgYGB0Q0DAwOjGyYCBgYGRjcMDAz9Cv8PbAURioJAaPMAAAAASUVORK5CYII=" alt="Aqro"><nav></nav><div id="acct" class="acct" hidden></div></header><main></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
 <script>
 const KEY='aqro-desk';const SET={name:'Aqro Headquarters',address:'Thiruvalluvar street, Rammorthy nagar,\nVilangudi, Madurai - 625018',email:'ceo@aqro.in',phone:'+91 8608378900',web:'www.aqro.in',bank:''},SV=['Creatives','Web Development','App Development','AI Video Production'];
-const fix=d=>{d.quotes=d.quotes||[];for(const k in SET)if(!d.set[k]||(k==='name'&&d.set[k]==='Aqro'))d.set[k]=SET[k];return d};
-let D={invoices:[],quotes:[],projects:[],clients:[],set:{...SET}};
+const fix=d=>{d.quotes=d.quotes||[];d.set=d.set||{};for(const k in SET)if(!d.set[k]||(k==='name'&&d.set[k]==='Aqro'))d.set[k]=SET[k];KINDS.forEach(k=>d[k]=d[k]||[]);return d};
+const KINDS=['invoices','quotes','projects','clients','packages','leads','tasks'];
+let D={invoices:[],quotes:[],projects:[],clients:[],packages:[],leads:[],tasks:[],set:{...SET}};
 try{D=JSON.parse(localStorage.getItem(KEY))||D}catch(e){}
 fix(D);
-const KINDS=['invoices','quotes','projects','clients','packages','leads','tasks'];KINDS.forEach(k=>D[k]=D[k]||[]);
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){say('Could not save in this browser.')}};
+
+const cfg=window.AQRO_CONFIG||{};
+const hasCloud=Boolean(window.supabase&&cfg.supabaseUrl&&cfg.supabaseAnonKey&&!cfg.supabaseUrl.includes('YOUR_SUPABASE_URL')&&!cfg.supabaseAnonKey.includes('YOUR_SUPABASE_ANON_KEY'));
+const db=hasCloud?window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey):null;
+let authState={ready:!hasCloud,user:null,allowed:false,denied:false,lastBy:'',lastAt:''};
+
+const say=t=>{let d=document.querySelector('#say');if(!d){d=document.body.appendChild(document.createElement('p'));d.id='say';d.className='np';d.style.cssText='position:fixed;left:16px;right:16px;bottom:calc(12px + env(safe-area-inset-bottom,0px));background:#0c1f3f;color:#fff;padding:12px;border-radius:8px;z-index:9'}d.textContent=t;d.hidden=false;clearTimeout(say.t);say.t=setTimeout(()=>d.hidden=true,4000)};
+const save=async()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}if(!db||!authState.allowed)return;const now=new Date().toISOString();const{error}=await db.from('desk_state').upsert({id:'main',data:D,updated_at:now,updated_by:authState.user.email},{onConflict:'id'});if(error){say('Could not sync to team database: '+error.message)}else{authState.lastBy=authState.user.email;authState.lastAt=now;drawAcct()}};
 const wa=(phone,msg)=>{let n=String(phone||'').replace(/\D/g,'').replace(/^0/,'');if(!n)return '';if(n.length===10)n='91'+n;return `<a class="wa" target="_blank" rel="noopener" href="https://wa.me/${n}?text=${encodeURIComponent(msg)}">WhatsApp</a> `};
 const phoneOf=name=>D.clients.find(c=>c.name===name)?.phone;
-const say=t=>{let d=document.querySelector('#say');if(!d){d=document.body.appendChild(document.createElement('p'));d.id='say';d.className='np';d.style.cssText='position:fixed;left:16px;right:16px;bottom:calc(12px + env(safe-area-inset-bottom,0px));background:#0c1f3f;color:#fff;padding:12px'}d.textContent=t;d.hidden=false;clearTimeout(say.t);say.t=setTimeout(()=>d.hidden=true,4000)};
 const $=s=>document.querySelector(s),M=$('main');
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const inr=v=>'₹'+Number(v||0).toLocaleString('en-IN',{maximumFractionDigits:2});
@@ -103,16 +115,49 @@ return `<p class="np">To save as PDF, use Export → PDF on this page’s menu. 
 <div class="tot"><span>TOTAL :</span><span>${inr(total(i))}</span></div><p>${esc(note)}</p>${!q&&s.bank?`<p><b>Payment details</b><br>${esc(s.bank)}</p>`:''}
 <h4>THANK YOU FOR YOUR BUSINESS.</h4><p class="m">If you have any questions, please contact us at ${esc(s.email)} or ${esc(s.phone)}</p><footer>Aqro &nbsp;|&nbsp; ${esc(s.web)} &nbsp;|&nbsp; ${esc(s.email)} &nbsp;|&nbsp; ${esc(s.phone)}</footer></div></div>`}
 
-function draw(){$('nav').innerHTML=['Dashboard','Leads','Quotes','Invoices','Projects','Tasks','Clients','Packages','Settings'].map(t=>`<button class="${t===tab?'on':''}" data-a="tab" data-id="${t}">${t}</button>`).join('');
+function drawAcct(){const el=$('#acct');if(!hasCloud||!authState.allowed){el.hidden=true;return}el.hidden=false;const who=authState.user?.email||'';const upd=authState.lastBy?`Synced by ${esc(authState.lastBy)}`:'Team sync active';el.innerHTML=`<div><b>${esc(who)}</b><br>${upd}</div><button type="button" class="s" data-a="logout">Sign out</button>`}
+
+function draw(){
+if(hasCloud&&!authState.ready){$('header').hidden=true;M.innerHTML=`<div class="auth-box"><img src="${$('header img').src}" alt="Aqro"><h2>Loading Aqro Desk...</h2></div>`;return}
+if(hasCloud&&!authState.user){$('header').hidden=true;M.innerHTML=`<div class="auth-box"><img src="${$('header img').src}" alt="Aqro"><h2>Sign in to Aqro Desk</h2><p>Use an authorized team Google account (up to 6 users) to view and update shared data.</p><button data-a="login">Sign in with Google</button></div>`;return}
+if(hasCloud&&authState.denied){$('header').hidden=true;M.innerHTML=`<div class="auth-box"><img src="${$('header img').src}" alt="Aqro"><h2>Access Denied</h2><p><b>${esc(authState.user.email)}</b> is not in the allowed team list (max 6 users). Ask an admin to add it in Supabase.</p><button data-a="logout">Try another Google account</button></div>`;return}
+$('header').hidden=false;drawAcct();
+$('nav').innerHTML=['Dashboard','Leads','Quotes','Invoices','Projects','Tasks','Clients','Packages','Settings'].map(t=>`<button class="${t===tab?'on':''}" data-a="tab" data-id="${t}">${t}</button>`).join('');
 const vk=D.quotes.some(x=>x.id===view)?'quotes':'invoices',inv=D[vk].find(x=>x.id===view);
-M.innerHTML=inv?sheet(inv,vk==='quotes'):tab==='Dashboard'?dash():['Leads','Tasks','Packages'].includes(tab)?extra():tab==='Invoices'?docs('invoices'):tab==='Quotes'?docs('quotes'):tab==='Projects'?list('projects','Projects',PH,projRows([...D.projects])):tab==='Clients'?list('clients','Clients',['Company','Contact','Phone','Email',''],D.clients.map(c=>`<tr><td>${esc(c.name)}</td><td>${esc(c.contact)}</td><td>${esc(c.phone)}</td><td>${esc(c.email)}</td><td>${acts('clients',c.id)}</td></tr>`)):`<h1>Settings</h1><form data-f="set"><div class="g">${F.set.map(f=>field(f,D.set[f[0]])).join('')}</div><button>Save details</button></form><h2>Backup</h2><p>Preview copy: data stays in this browser. Team login works only on your Vercel site.</p><button data-a="export">Show backup text</button> <textarea id="bk" rows="5" readonly hidden></textarea> <button id="go" data-a="restore" hidden>Replace current data with this file</button> <label>Restore from a backup<input type="file" id="imp" accept=".json"></label>`}
+M.innerHTML=inv?sheet(inv,vk==='quotes'):tab==='Dashboard'?dash():['Leads','Tasks','Packages'].includes(tab)?extra():tab==='Invoices'?docs('invoices'):tab==='Quotes'?docs('quotes'):tab==='Projects'?list('projects','Projects',PH,projRows([...D.projects])):tab==='Clients'?list('clients','Clients',['Company','Contact','Phone','Email',''],D.clients.map(c=>`<tr><td>${esc(c.name)}</td><td>${esc(c.contact)}</td><td>${esc(c.phone)}</td><td>${esc(c.email)}</td><td>${acts('clients',c.id)}</td></tr>`)):`<h1>Settings</h1><form data-f="set"><div class="g">${F.set.map(f=>field(f,D.set[f[0]])).join('')}</div><button>Save details</button></form><h2>Backup &amp; Sync</h2><p>${hasCloud?'Shared team sync is active via Supabase. Every change is visible to all authorized team members.':'Local preview mode: add your Supabase keys in <code>config.js</code> to enable Google Login and 6-user team sync.'}</p><button data-a="export">Show backup text</button> <textarea id="bk" rows="5" readonly hidden></textarea> <button id="go" data-a="restore" hidden>Replace current data with this file</button> <label>Restore from a backup<input type="file" id="imp" accept=".json"></label>`}
+
+let rtSub=null;
+async function loadCloud(){
+  const{data:allow}=await db.from('allowed_users').select('email').eq('email',(authState.user.email||'').toLowerCase()).maybeSingle();
+  if(!allow){authState.allowed=false;authState.denied=true;authState.ready=true;return draw()}
+  authState.allowed=true;authState.denied=false;
+  const{data:row,error}=await db.from('desk_state').select('data,updated_at,updated_by').eq('id','main').maybeSingle();
+  if(!error&&row&&row.data&&Object.keys(row.data).length){D=fix(row.data);authState.lastBy=row.updated_by||'';authState.lastAt=row.updated_at||'';try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
+  else if(!error&&!row){await db.from('desk_state').upsert({id:'main',data:D,updated_at:new Date().toISOString(),updated_by:authState.user.email},{onConflict:'id'})}
+  if(!rtSub){
+    rtSub=db.channel('desk-sync').on('postgres_changes',{event:'*',schema:'public',table:'desk_state',filter:'id=eq.main'},payload=>{
+      const r=payload.new;if(r&&r.data){D=fix(r.data);authState.lastBy=r.updated_by||'';authState.lastAt=r.updated_at||'';try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}draw()}
+    }).subscribe();
+  }
+  authState.ready=true;draw();
+}
+
+async function initAuth(){
+  if(!db)return draw();
+  const{data:{session}}=await db.auth.getSession();
+  if(session?.user){authState.user=session.user;await loadCloud()}else{authState.ready=true;draw()}
+  db.auth.onAuthStateChange(async(_ev,sess)=>{
+    if(sess?.user){if(authState.user?.id!==sess.user.id){authState.user=sess.user;await loadCloud()}}
+    else{authState={ready:true,user:null,allowed:false,denied:false,lastBy:'',lastAt:''};if(rtSub){db.removeChannel(rtSub);rtSub=null}draw()}
+  });
+}
 
 document.onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const{a,k,id}=b.dataset;
 if(a==='line')return $('#lines').insertAdjacentHTML('beforeend',line());
 if(a==='rm'){if(document.querySelectorAll('.li').length>1)b.closest('.li').remove();return}
 if(a==='conv'){const q=D.quotes.find(x=>x.id===id);if(D.invoices.some(x=>x.from===id))return say('This quote already has an invoice.');q.status='Accepted';D.invoices.push({...q,id:crypto.randomUUID(),from:id,no:nextNo('invoices'),date:day(),due:'On receipt',status:'Unpaid',paidOn:''});save();tab='Invoices';edit=null;return draw()}
-if(a==='login')return db.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin}});
-if(a==='logout')return db.auth.signOut().then(()=>location.reload());
+if(a==='login')return db?.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin}});
+if(a==='logout')return db?.auth.signOut().then(()=>location.reload());
 if(a==='restore'){D=fix(pending);save();return draw()}
 if(a==='export'){const t=$('#bk');t.hidden=false;t.value=JSON.stringify(D);t.select();return say('Copy this text and save it as a .json file.')}
 if(a==='tab'){tab=id;edit=view=null}else if(a==='view')view=id;else if(a==='back')view=null;else if(a==='edit'){edit=id;tab=k[0].toUpperCase()+k.slice(1)}else if(a==='del'){if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Click again to delete';return}D[k]=D[k].filter(x=>x.id!==id);edit=null;save()}
@@ -122,5 +167,5 @@ if(k==='set')D.set=o;else{if(k==='invoices'||k==='quotes'){o.items=[...f.querySe
 o.id=edit||crypto.randomUUID();const old=D[k].find(x=>x.id===o.id);if(old?.from)o.from=old.from;const i=D[k].findIndex(x=>x.id===o.id);i<0?D[k].push(o):D[k][i]=o}
 edit=null;save();draw()};
 document.onchange=async e=>{if(e.target.id==='pk'){const p=D.packages.find(x=>x.id===e.target.value);if(!p)return;const r=[...document.querySelectorAll('.li')];if(r.length===1&&!r[0].querySelector('.p').value)r[0].remove();$('#lines').insertAdjacentHTML('beforeend',line({service:p.service,desc:p.name,dur:p.dur,rate:+p.amount||0}));e.target.value='';return}if(e.target.id!=='imp')return;try{const n=JSON.parse(await e.target.files[0].text());if(!n.invoices||!n.projects||!n.clients||!n.set)throw 0;pending=n;$('#go').hidden=false}catch(x){say('That file is not an Aqro backup.')}};
-draw();
+initAuth();
 </script></body></html>
