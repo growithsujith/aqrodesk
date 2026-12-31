@@ -87,13 +87,9 @@ with check (public.is_allowed_user());
 -- 4. Enable Realtime so all 6 users see updates live
 alter publication supabase_realtime add table public.desk_state;
 
--- 5. Add your team accounts (up to 6) below and run.
--- For username-only login (e.g. username "sujith"), use "<username>@aqro.local":
--- insert into public.allowed_users (email, name) values
---   ('sujith@aqro.local', 'Sujith'),
---   ('user2@aqro.local', 'User 2'),
---   ('user3@aqro.local', 'User 3'),
---   ('user4@aqro.local', 'User 4'),
---   ('user5@aqro.local', 'User 5'),
---   ('user6@aqro.local', 'User 6')
--- on conflict (email) do nothing;
+-- 5. Pre-authorized team emails (up to 6 total)
+insert into public.allowed_users (email, name) values
+  ('growwithsujith@gmail.com', 'Sujith'),
+  ('aqroindia@gmail.com', 'Aqro India'),
+  ('nambuharisaran123@gmail.com', 'Nambu Harisaran')
+on conflict (email) do nothing;
