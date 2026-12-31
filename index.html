@@ -64,7 +64,7 @@ fix(D);
 const cfg=window.AQRO_CONFIG||{};
 const hasCloud=Boolean(window.supabase&&cfg.supabaseUrl&&cfg.supabaseAnonKey&&!cfg.supabaseUrl.includes('YOUR_SUPABASE_URL')&&!cfg.supabaseAnonKey.includes('YOUR_SUPABASE_ANON_KEY'));
 const db=hasCloud?window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey):null;
-let authState={ready:!hasCloud,user:null,allowed:false,denied:false,err:'',lastBy:'',lastAt:'',showLogin:false};
+let authState={ready:!hasCloud,user:null,allowed:false,denied:false,err:'',name:'',lastBy:'',lastAt:'',showLogin:false};
 const uname=e=>String(e||'').replace(/@aqro\.local$/i,'');
 const toEmail=u=>{const s=String(u||'').trim().toLowerCase();return s.includes('@')?s:`${s}@aqro.local`};
 
@@ -118,7 +118,7 @@ return `<p class="np">To save as PDF, use Export → PDF on this page’s menu. 
 <div class="tot"><span>TOTAL :</span><span>${inr(total(i))}</span></div><p>${esc(note)}</p>${!q&&s.bank?`<p><b>Payment details</b><br>${esc(s.bank)}</p>`:''}
 <h4>THANK YOU FOR YOUR BUSINESS.</h4><p class="m">If you have any questions, please contact us at ${esc(s.email)} or ${esc(s.phone)}</p><footer>Aqro &nbsp;|&nbsp; ${esc(s.web)} &nbsp;|&nbsp; ${esc(s.email)} &nbsp;|&nbsp; ${esc(s.phone)}</footer></div></div>`}
 
-function drawAcct(){const el=$('#acct');el.hidden=false;if(!hasCloud){el.innerHTML=`<div>Preview mode</div><button type="button" class="s" data-a="openlogin">Team Login</button>`;return}if(!authState.allowed){el.hidden=true;return}const who=uname(authState.user?.email||'');const upd=authState.lastBy?`Synced by ${esc(uname(authState.lastBy))}`:'Team sync active';el.innerHTML=`<div><b>${esc(who)}</b><br>${upd}</div><button type="button" class="s" data-a="logout">Sign out</button>`}
+function drawAcct(){const el=$('#acct');el.hidden=false;if(!hasCloud){el.innerHTML=`<div><b>Local Preview</b><br>Not signed in</div><button type="button" class="s" data-a="openlogin">Team Login</button>`;return}if(!authState.allowed){el.hidden=true;return}const who=uname(authState.user?.email||'');const title=authState.name||who;const tm=authState.lastAt?new Date(authState.lastAt).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}):'';const upd=authState.lastBy?`Synced by ${esc(uname(authState.lastBy))}${tm?' · '+tm:''}`:'Team sync active';el.innerHTML=`<div><b>${esc(title)}</b><br>@${esc(who)}<br>${upd}</div><button type="button" class="s" data-a="logout">Sign out</button>`}
 
 function draw(){
 if(hasCloud&&!authState.ready){$('header').hidden=true;M.innerHTML=`<div class="auth-box"><img src="${$('header img').src}" alt="Aqro"><h2>Loading Aqro Desk...</h2></div>`;return}
@@ -131,9 +131,9 @@ M.innerHTML=inv?sheet(inv,vk==='quotes'):tab==='Dashboard'?dash():['Leads','Task
 
 let rtSub=null;
 async function loadCloud(){
-  const{data:allow}=await db.from('allowed_users').select('email').eq('email',(authState.user.email||'').toLowerCase()).maybeSingle();
+  const{data:allow}=await db.from('allowed_users').select('email,name').eq('email',(authState.user.email||'').toLowerCase()).maybeSingle();
   if(!allow){authState.allowed=false;authState.denied=true;authState.ready=true;return draw()}
-  authState.allowed=true;authState.denied=false;
+  authState.allowed=true;authState.denied=false;authState.name=allow.name||'';
   const{data:row,error}=await db.from('desk_state').select('data,updated_at,updated_by').eq('id','main').maybeSingle();
   if(!error&&row&&row.data&&Object.keys(row.data).length){D=fix(row.data);authState.lastBy=row.updated_by||'';authState.lastAt=row.updated_at||'';try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
   else if(!error&&!row){await db.from('desk_state').upsert({id:'main',data:D,updated_at:new Date().toISOString(),updated_by:authState.user.email},{onConflict:'id'})}
@@ -151,7 +151,7 @@ async function initAuth(){
   if(session?.user){authState.user=session.user;await loadCloud()}else{authState.ready=true;draw()}
   db.auth.onAuthStateChange(async(_ev,sess)=>{
     if(sess?.user){if(authState.user?.id!==sess.user.id){authState.user=sess.user;await loadCloud()}}
-    else{authState={ready:true,user:null,allowed:false,denied:false,lastBy:'',lastAt:''};if(rtSub){db.removeChannel(rtSub);rtSub=null}draw()}
+    else{authState={ready:true,user:null,allowed:false,denied:false,err:'',name:'',lastBy:'',lastAt:'',showLogin:false};if(rtSub){db.removeChannel(rtSub);rtSub=null}draw()}
   });
 }
 
