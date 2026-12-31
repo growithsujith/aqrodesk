@@ -1,24 +1,23 @@
 # Aqro Desk
 
-Small business desk for quotes, invoices, client projects, tasks, leads, and monthly revenue charts—with Username & Password login and shared live team data for up to 6 users.
+Small business desk for quotes, invoices, client projects, tasks, leads, and monthly revenue charts—with Google Sign-In and shared live team data for up to 6 users.
 
-## Setup (Supabase + Username/Password + Vercel)
+## Allowed Team Emails (currently configured)
+- `growwithsujith@gmail.com`
+- `aqroindia@gmail.com`
+- `nambuharisaran123@gmail.com`
+
+## Setup (Supabase + Google Login + Vercel)
 
 ### 1. Create a Supabase project
 1. Go to [supabase.com](https://supabase.com) and create a new project.
-2. Open **SQL Editor**, paste the contents of `supabase-setup.sql`, and click **Run**.
+2. Open **SQL Editor**, paste the contents of `supabase-setup.sql`, and click **Run**. This sets up `desk_state`, `allowed_users` (with the 3 emails above and a 6-user cap), Row Level Security, and Realtime sync.
 
-### 2. Create up to 6 team user accounts
-1. In **Supabase Dashboard** → **Authentication** → **Users** → **Add user** → **Create new user**:
-   - Use `<username>@aqro.local` as the email (for example, `sujith@aqro.local` so they can sign in by typing just `sujith`) and set their password.
-   - Make sure **Auto Confirm User** is checked.
-2. Add those same entries (up to 6) to `public.allowed_users` in the **SQL Editor**:
-   ```sql
-   insert into public.allowed_users (email, name) values
-     ('sujith@aqro.local', 'Sujith'),
-     ('member2@aqro.local', 'Member 2');
-   ```
-   *(If you prefer disabling public signups, turn off **Enable email signups** under **Authentication → Providers → Email** so only accounts you create in the dashboard can sign in.)*
+### 2. Enable Google Sign-In
+1. In **Google Cloud Console** → **APIs & Services** → **Credentials**, create an **OAuth 2.0 Client ID** (Web application) with Authorized redirect URI:
+   `https://<YOUR-PROJECT-REF>.supabase.co/auth/v1/callback`
+2. In **Supabase Dashboard** → **Authentication** → **Providers** → **Google**, enable Google and paste your Client ID and Client Secret.
+3. In **Supabase Dashboard** → **Authentication** → **URL Configuration**, set **Site URL** to your Vercel URL (e.g. `https://aqrodesk.vercel.app`) and add it to **Redirect URLs**.
 
 ### 3. Add your Supabase keys to `config.js`
 Open `config.js` and replace `YOUR_SUPABASE_URL` and `YOUR_SUPABASE_ANON_KEY` with your values from **Supabase Dashboard → Project Settings → API**, then push to `main`.
