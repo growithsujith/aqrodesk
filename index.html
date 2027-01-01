@@ -23,7 +23,8 @@ input,select,textarea{font:inherit;width:100%;padding:7px;border:1px solid var(-
 .acct-sync{display:flex;align-items:center;gap:6px;font-size:11px;color:#cbd5e1;padding-top:6px;border-top:1px solid #ffffff1a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .acct-dot{width:7px;height:7px;border-radius:50%;background:#4ade80;flex-shrink:0}
 .acct button{background:#ffffff1a;border:1px solid #ffffff2e;color:#fff;width:100%;padding:6px 10px;border-radius:7px;font-size:12px;font-weight:500}.acct button:hover{background:#ffffff2b}
-#inv{background:#fff;color:#111827;max-width:794px;min-height:1110px;margin:12px 0;display:flex;flex-direction:column;font-family:Arimo,Arial,sans-serif}
+#inv{color:#111827;max-width:794px;margin:12px 0;font-family:Arimo,Arial,sans-serif}
+.page{width:100%;max-width:794px;min-height:1120px;background:#fff;display:flex;flex-direction:column;margin-bottom:18px;box-shadow:0 2px 10px rgba(12,31,63,.08)}
 #inv .top{height:150px;display:flex;align-items:center;padding:0 60px;background:radial-gradient(ellipse 160px 210px at 62% 100%,#e84a52,#004aad00),#004aad}#inv img{height:68px}
 #inv .in{padding:26px 60px 24px;flex:1;display:flex;flex-direction:column}#inv .qtag{color:var(--r);font-size:12px;font-weight:700;letter-spacing:.06em;margin:0 0 4px}#inv h3{color:var(--b);font-size:30px;margin:0 0 18px}#inv small{display:block;color:#5b6478;font-weight:700;font-size:11px;margin-bottom:4px}
 .meta,.who{display:grid;grid-template-columns:repeat(3,1fr);padding-bottom:16px;border-bottom:1px solid var(--l);margin-bottom:18px;gap:12px}.meta.qmeta{grid-template-columns:2fr 1.2fr 1.2fr .9fr}.who{grid-template-columns:1fr 1fr;border:0;white-space:pre-line}.who u{display:block;font-weight:700;margin-bottom:12px}
@@ -34,7 +35,7 @@ input,select,textarea{font:inherit;width:100%;padding:7px;border:1px solid var(-
 .split-prev{background:#f8faff;border:1px solid var(--l);border-radius:8px;padding:12px;margin:10px 0}.split-prev table{font-size:13px}.split-prev td,.split-prev th{padding:6px 8px}
 .pb{page-break-before:always;break-before:page}
 @page{size:A4;margin:0}
-@media print{header,.np{display:none!important}body{background:#fff}main{padding:0;max-width:none}#inv{margin:0 auto;min-height:100vh}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media print{header,.np{display:none!important}body{background:#fff}main{padding:0;max-width:none}#inv{margin:0 auto}.page{margin:0;box-shadow:none;min-height:297mm;height:297mm}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style><style>@media screen{
 header[hidden]{display:none}
 header{position:fixed;inset:0 auto 0 0;width:220px;flex-direction:column;flex-wrap:nowrap;align-items:stretch;padding:22px 14px;gap:22px;overflow-y:auto;z-index:2}
@@ -69,6 +70,7 @@ header:not([hidden])~main{margin-left:0}main{padding:16px}.li{grid-template-colu
 </style></head><body>
 <header><img src="logo.png" alt="Aqro Desk"><nav></nav><div id="acct" class="acct" hidden></div></header><main></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <script src="config.js"></script>
 <script>
 const KEY='aqro-desk';const SET={name:'Aqro Headquarters',address:'Thiruvalluvar street, Rammorthy nagar,\nVilangudi, Madurai - 625018',email:'ceo@aqro.in',phone:'+91 8608378900',web:'www.aqro.in',bank:''},SV=['Creatives','Web Development','App Development','AI Video Production'];
@@ -179,8 +181,12 @@ return `<h1>Quotes &amp; Invoices</h1>${bar}<details${e?' open':''}><summary>${e
 return `<h1>Quotes &amp; Invoices</h1>${bar}<details${e?' open':''}><summary>${e?'Editing '+esc(e.no):'+ New '+w}</summary><form data-f="${k}"><div class="g">${[['no','Invoice number'],['client','Client'],['date','Date','date'],['due','Due'],['status','Status',['Unpaid','Paid']],['paidOn','Paid on','date'],['note','Note on the document (optional)','area']].map(f=>field(f,v[f[0]])).join('')}</div><div id="lines">${v.items.map(line).join('')}</div><div class="bar"><button type="button" class="s" data-a="line">Add line</button>${D.packages.length?`<label>Add a saved package<select id="pk"><option value="">Choose</option>${D.packages.map(p=>`<option value="${p.id}">${esc(p.name)} (${inr(p.amount)})</option>`).join('')}</select></label>`:''} <button>${e?'Save changes':'Create '+w}</button></div></form></details><h2>All ${k}</h2>${table(['Number','Client','Date','Total','Status',''],D[k].map(i=>`<tr><td>${esc(i.no)}</td><td>${esc(i.client)}</td><td>${nice(i.date)}</td><td class="n">${inr(total(i))}</td><td>${badge(i.status)}</td><td>${i.status!=='Paid'?wa(phoneOf(i.client),`Hi, a gentle reminder that Aqro invoice ${i.no} for ${inr(total(i))}, dated ${nice(i.date)}, is pending. Thank you!`):''}<button class="s" data-a="view" data-k="${k}" data-id="${i.id}">View</button> ${acts(k,i.id)}</td></tr>`).reverse(),`No ${k} yet.`)}`}
 
 function sheet(i,q){const s=D.set,c=D.clients.find(x=>x.name===i.client)||{},tKey=q?(i.tpl||i.items?.[0]?.service):null,t=tKey?QTPL[tKey]:null;
+const fname=`Aqro-${q?'Quote':'Invoice'}-${String(i.no||'doc').replace(/[^a-zA-Z0-9_-]/g,'')}.pdf`;
+const bar=`<p class="np" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><button data-a="pdf" data-id="${esc(fname)}">Download PDF (A4)</button> <button class="s" onclick="print()">Print</button> <button class="s" data-a="back">Back</button></p>`;
+const hdr=`<div class="top"><img src="${$('header img').src}" alt="Aqro Desk"></div>`;
+const ftr=pg=>`<footer><span>Aqro &nbsp;|&nbsp; ${esc(s.web)} &nbsp;|&nbsp; ${esc(s.email)} &nbsp;|&nbsp; ${esc(s.phone)}</span>${pg?`<span>${pg}</span>`:''}</footer>`;
 if(q&&t){const tot=total(i),half=tot/2,vals=calcSplit(t.rows,tot);
-return `<p class="np">To save as PDF, use Export → PDF on this page’s menu. <button class="s" data-a="back">Back</button></p><div id="inv"><div class="top"><img src="${$('header img').src}" alt="Aqro Desk"></div><div class="in"><p class="qtag">QUOTATION · ${esc(i.no)}</p><h3>${t.title}</h3>
+return `${bar}<div id="inv"><div class="page">${hdr}<div class="in"><p class="qtag">QUOTATION · ${esc(i.no)}</p><h3>${t.title}</h3>
 <div class="meta qmeta"><div><small>PREPARED FOR</small>${esc([c.contact,i.client].filter(Boolean).join(' · '))}</div><div><small>DATE</small>${nice(i.date)}</div><div><small>TIMELINE</small>${esc(i.days?i.days+' working days':'____ working days')}</div><div><small>VALID FOR</small>${esc(i.due||'15 days')}</div></div>
 <p class="intro">${t.intro(i)}</p>
 <h4>${t.sec}</h4>
@@ -188,20 +194,21 @@ return `<p class="np">To save as PDF, use Export → PDF on this page’s menu. 
 ${t.rows.map((r,idx)=>`<tr><td>${idx+1}</td><td><b>${r[0]}</b></td><td>${r[1]}</td>${t.split?`<td class="n">${inr(vals[idx])}</td>`:''}</tr>`).join('')}
 ${t.qtyUnit?`<tr class="qqty"><td></td><td><b>Quantity</b></td><td colspan="${t.split?2:1}">${esc(i.qty||'____')} ${t.qtyUnit}</td></tr>`:''}
 <tr class="qtot"><td></td><td>TOTAL</td>${t.split?'<td></td>':''}<td class="n">${inr(tot)}</td></tr></table>
-<div class="pb"></div>
+${ftr('Page 1')}</div></div>
+<div class="page pb">${hdr}<div class="in">
 <h4>Technology we will use</h4>
 <table class="qt"><tr class="h"><th>PURPOSE</th><th>TOOL</th></tr>${t.tech.map(([p,tl])=>`<tr><td><b>${p}</b></td><td>${tl}</td></tr>`).join('')}</table>
 <h4>Payment terms</h4>
 <ul class="ql"><li><b>50% advance</b> (${inr(half)}), ${t.pay[0]}</li><li><b>50% on delivery</b> (${inr(half)}), ${t.pay[1]}</li></ul>
 <h4>Notes</h4>
 <ul class="ql">${t.notes.map(n=>`<li>${n}</li>`).join('')}${i.note?`<li>${esc(i.note)}</li>`:''}</ul>
-<h4>THANK YOU FOR YOUR BUSINESS.</h4><p class="m">If you have any questions, please contact us at ${esc(s.email)} or ${esc(s.phone)}</p><footer><span>Aqro &nbsp;|&nbsp; ${esc(s.web)} &nbsp;|&nbsp; ${esc(s.email)} &nbsp;|&nbsp; ${esc(s.phone)}</span></footer></div></div>`}
+<h4>THANK YOU FOR YOUR BUSINESS.</h4><p class="m">If you have any questions, please contact us at ${esc(s.email)} or ${esc(s.phone)}</p>${ftr('Page 2')}</div></div></div>`}
 const w=q?'Quotation':'Invoice',note=i.note||(i.items.some(x=>x.service===SV[3])?'Above generation costs include all the AI credits, editing and prompting charges.':''),hasDur=i.items.some(x=>String(x.dur||'').trim()),durCol=i.items.every(x=>x.service===SV[3])?'DURATION':'DETAILS';
-return `<p class="np">To save as PDF, use Export → PDF on this page’s menu. <button class="s" data-a="back">Back</button></p><div id="inv"><div class="top"><img src="${$('header img').src}" alt="Aqro Desk"></div><div class="in"><h3>${w}</h3><div class="meta"><div><small>${q?'QUOTE':'INVOICE'} NO</small>${esc(i.no)}</div><div><small>DATE</small>${nice(i.date)}</div><div><small>${q?'VALID FOR':'DUE'}</small>${esc(i.due)}</div></div>
+return `${bar}<div id="inv"><div class="page">${hdr}<div class="in"><h3>${w}</h3><div class="meta"><div><small>${q?'QUOTE':'INVOICE'} NO</small>${esc(i.no)}</div><div><small>DATE</small>${nice(i.date)}</div><div><small>${q?'VALID FOR':'DUE'}</small>${esc(i.due)}</div></div>
 <div class="who"><div><u>FROM</u>${esc([s.name+',',s.address,s.web].join('\n'))}</div><div><u>${q?'PREPARED FOR':'BILLED TO'}</u>${esc([c.contact,i.client,c.address].filter(Boolean).join('\n'))}</div></div>
 <table><tr class="h"><th>ITEM</th>${hasDur?`<th>${durCol}</th>`:''}<th class="n">SUBTOTAL</th></tr>${i.items.map(x=>`<tr><td>${esc(x.desc||x.service)}</td>${hasDur?`<td>${esc(x.dur)}</td>`:''}<td class="n">${inr(amt(x))}</td></tr>`).join('')}</table>
 <div class="tot"><span>TOTAL :</span><span>${inr(total(i))}</span></div><p>${esc(note)}</p>${!q&&s.bank?`<p><b>Payment details</b><br>${esc(s.bank)}</p>`:''}
-<h4>THANK YOU FOR YOUR BUSINESS.</h4><p class="m">If you have any questions, please contact us at ${esc(s.email)} or ${esc(s.phone)}</p><footer><span>Aqro &nbsp;|&nbsp; ${esc(s.web)} &nbsp;|&nbsp; ${esc(s.email)} &nbsp;|&nbsp; ${esc(s.phone)}</span></footer></div></div>`}
+<h4>THANK YOU FOR YOUR BUSINESS.</h4><p class="m">If you have any questions, please contact us at ${esc(s.email)} or ${esc(s.phone)}</p>${ftr('')}</div></div></div>`}
 
 function drawAcct(){const el=$('#acct');el.hidden=false;if(!hasCloud){el.innerHTML=`<div class="acct-top"><div class="acct-av">A</div><div class="acct-meta"><div class="acct-name">Local Preview</div><div class="acct-mail">Not signed in</div></div></div><button type="button" data-a="openlogin">Team Login</button>`;return}if(!authState.allowed){el.hidden=true;return}const email=authState.user?.email||'';const title=authState.name||authState.user?.user_metadata?.full_name||email.split('@')[0];const pic=authState.user?.user_metadata?.avatar_url;const av=pic?`<img src="${esc(pic)}" alt="">`:esc((title[0]||'A').toUpperCase());const tm=authState.lastAt?new Date(authState.lastAt).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}):'';const by=authState.lastBy?(authState.lastBy.toLowerCase()===email.toLowerCase()?'you':authState.lastBy.split('@')[0]):'';const upd=by?`Synced by ${esc(by)}${tm?' · '+tm:''}`:'Live sync active';el.innerHTML=`<div class="acct-top"><div class="acct-av">${av}</div><div class="acct-meta"><div class="acct-name">${esc(title)}</div><div class="acct-mail" title="${esc(email)}">${esc(email)}</div></div></div><div class="acct-sync"><i class="acct-dot"></i><span>${upd}</span></div><button type="button" data-a="logout">Sign out</button>`}
 
@@ -250,6 +257,7 @@ if(a==='login'){if(!db){authState.err='Supabase is not configured yet. Add your 
 if(a==='logout')return db?.auth.signOut().then(()=>location.reload());
 if(a==='restore'){D=fix(pending);save();return draw()}
 if(a==='export'){const t=$('#bk');t.hidden=false;t.value=JSON.stringify(D);t.select();return say('Copy this text and save it as a .json file.')}
+if(a==='pdf'){const el=$('#inv');if(!el||!window.html2pdf){return print()}const old=b.textContent;b.textContent='Generating PDF...';b.disabled=true;el.style.width='794px';el.querySelectorAll('.page').forEach(p=>{p.style.boxShadow='none';p.style.margin='0';p.style.height='1120px'});html2pdf().set({margin:0,filename:id||'Aqro-Document.pdf',image:{type:'jpeg',quality:0.98},html2canvas:{scale:2,useCORS:true,windowWidth:794},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css'],before:'.pb'}}).from(el).save().finally(()=>{el.style.width='';el.querySelectorAll('.page').forEach(p=>{p.style.boxShadow='';p.style.margin='';p.style.height=''});b.textContent=old;b.disabled=false});return}
 if(a==='tab'){tab=id;edit=view=null}else if(a==='sub'){if(k==='doc')subDoc=id;else subWork=id;edit=view=null}else if(a==='view')view=id;else if(a==='back')view=null;else if(a==='edit'){edit=id;if(k==='quotes'||k==='invoices'){tab='Quotes & Invoices';subDoc=k}else if(k==='leads'||k==='projects'||k==='tasks'){tab='Leads & Work';subWork=k}else{tab=k[0].toUpperCase()+k.slice(1)}}else if(a==='del'){if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Click again to delete';return}D[k]=D[k].filter(x=>x.id!==id);edit=null;save()}
 draw();scrollTo(0,0)};
 document.onsubmit=e=>{e.preventDefault();const f=e.target,k=f.dataset.f,o=Object.fromEntries(new FormData(f));
