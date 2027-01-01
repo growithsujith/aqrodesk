@@ -15,8 +15,14 @@ input,select,textarea{font:inherit;width:100%;padding:7px;border:1px solid var(-
 .auth-box{max-width:420px;margin:80px auto;background:var(--w);border:1px solid var(--l);border-radius:14px;padding:32px;text-align:center}
 .auth-box img{height:48px;margin-bottom:16px}.auth-box p{color:#53627f;margin:0 0 20px}
 .auth-box button{width:100%;padding:10px}.auth-err{color:var(--r);font-size:13px;margin:12px 0 0}
-.acct{margin-top:auto;padding:12px 8px 0;border-top:1px solid #ffffff26;color:#dbeafe;font-size:12px;display:flex;flex-direction:column;gap:8px;word-break:break-word}
-.acct button{background:#ffffff1f;border-color:#ffffff33;color:#fff;width:100%}
+.acct{margin-top:auto;background:#ffffff14;border:1px solid #ffffff26;border-radius:10px;padding:10px;color:#fff;font-size:12px;display:flex;flex-direction:column;gap:8px}
+.acct-top{display:flex;align-items:center;gap:9px;min-width:0}
+.acct-av{width:30px;height:30px;border-radius:50%;background:var(--r);color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden}.acct-av img{width:100%;height:100%;object-fit:cover;margin:0}
+.acct-meta{min-width:0;flex:1}.acct-name{font-weight:600;font-size:13px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acct-mail{font-size:11px;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acct-sync{display:flex;align-items:center;gap:6px;font-size:11px;color:#cbd5e1;padding-top:6px;border-top:1px solid #ffffff1a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acct-dot{width:7px;height:7px;border-radius:50%;background:#4ade80;flex-shrink:0}
+.acct button{background:#ffffff1a;border:1px solid #ffffff2e;color:#fff;width:100%;padding:6px 10px;border-radius:7px;font-size:12px;font-weight:500}.acct button:hover{background:#ffffff2b}
 #inv{background:#fff;color:#111827;max-width:794px;min-height:1110px;margin:12px 0;display:flex;flex-direction:column;font-family:Arimo,Arial,sans-serif}
 #inv .top{height:170px;display:flex;align-items:center;padding:0 75px;background:radial-gradient(ellipse 160px 210px at 62% 100%,#e84a52,#004aad00),#004aad}#inv img{height:82px}
 #inv .in{padding:28px 75px 24px;flex:1;display:flex;flex-direction:column}#inv h3{color:var(--b);font-size:30px;margin:0 0 20px}#inv small{display:block;color:#5b6478;font-weight:700}
@@ -48,7 +54,7 @@ details form{padding:4px 16px 16px}
 }
 @media screen and (max-width:760px){
 header{position:static;width:auto;flex-direction:row;align-items:center;gap:8px;padding:8px;overflow-x:auto}header img{width:76px;margin:0}nav{flex-direction:row}nav button{white-space:nowrap}
-header:not([hidden])~main{margin-left:0}main{padding:16px}.li{grid-template-columns:1fr 1fr}.acct{margin-top:0;border-top:0;padding:0;flex-direction:row;align-items:center}}
+header:not([hidden])~main{margin-left:0}main{padding:16px}.li{grid-template-columns:1fr 1fr}.acct{margin-top:0;flex-direction:row;align-items:center;padding:6px 8px;flex-shrink:0}.acct-mail,.acct-sync{display:none}.acct button{width:auto}}
 </style></head><body>
 <header><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXoAAACMCAIAAAD9fvV3AAAsUUlEQVR42u1dd3xUVfY/9773pmeSTHpPSKEFQosUQQRFRNRdFVHBgqKurm0t67pW1LWtIvpb17prWetiR7GuCkjvJdQEEtL7ZCYzk5lX7v39MYDsgmRm3puScL+ffPjw+RDue+/ce773nHPvOQehmR9BkEAo2P9Bgxsfgn6Augf2/kJBPlzbxx8zPg31zcL1GqpFxnByADMRMDAwRAa81oZMmM2WvoBjP1Nbe+fYSaGUrWQGZt0wMDAwMLphYGBgdMPAwMDA6IaBgYHRDQMDA6MbBgYGBkY3DAwMfQA8E0FfBssxYWDWDQMDA0Ow1k2AuX8skzMEsLxKBmbdMDAwMDC6YWBgYHTDwMDAwOiGgYGB0Q0DAwOjGwYGBgZGNwwMDIxuGBgYGBjdMDAwMLphYGA4uaAyRTNmkxdiNkGApXswMOuGgeGEHKlX19ye5xjPMmhUgIJlG/ZvshFlunxHu9Uk0JBmmufwrlonS+RlQHDOx/3xu5gzpTUUqva7MaMbZt0wMAQC5g0xqAaL3TAwMDC6YWBgYHTDwMDAwOiGgYGB0Q0DAwOjGyYCBgYGRjcMDAz9Cv8PbAURioJAaPMAAAAASUVORK5CYII=" alt="Aqro"><nav></nav><div id="acct" class="acct" hidden></div></header><main></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -116,7 +122,7 @@ return `<p class="np">To save as PDF, use Export → PDF on this page’s menu. 
 <div class="tot"><span>TOTAL :</span><span>${inr(total(i))}</span></div><p>${esc(note)}</p>${!q&&s.bank?`<p><b>Payment details</b><br>${esc(s.bank)}</p>`:''}
 <h4>THANK YOU FOR YOUR BUSINESS.</h4><p class="m">If you have any questions, please contact us at ${esc(s.email)} or ${esc(s.phone)}</p><footer>Aqro &nbsp;|&nbsp; ${esc(s.web)} &nbsp;|&nbsp; ${esc(s.email)} &nbsp;|&nbsp; ${esc(s.phone)}</footer></div></div>`}
 
-function drawAcct(){const el=$('#acct');el.hidden=false;if(!hasCloud){el.innerHTML=`<div><b>Local Preview</b><br>Not signed in</div><button type="button" class="s" data-a="openlogin">Team Login</button>`;return}if(!authState.allowed){el.hidden=true;return}const email=authState.user?.email||'';const title=authState.name||authState.user?.user_metadata?.full_name||email.split('@')[0];const tm=authState.lastAt?new Date(authState.lastAt).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}):'';const upd=authState.lastBy?`Synced by ${esc(authState.lastBy)}${tm?' · '+tm:''}`:'Team sync active';el.innerHTML=`<div><b>${esc(title)}</b><br>${esc(email)}<br>${upd}</div><button type="button" class="s" data-a="logout">Sign out</button>`}
+function drawAcct(){const el=$('#acct');el.hidden=false;if(!hasCloud){el.innerHTML=`<div class="acct-top"><div class="acct-av">A</div><div class="acct-meta"><div class="acct-name">Local Preview</div><div class="acct-mail">Not signed in</div></div></div><button type="button" data-a="openlogin">Team Login</button>`;return}if(!authState.allowed){el.hidden=true;return}const email=authState.user?.email||'';const title=authState.name||authState.user?.user_metadata?.full_name||email.split('@')[0];const pic=authState.user?.user_metadata?.avatar_url;const av=pic?`<img src="${esc(pic)}" alt="">`:esc((title[0]||'A').toUpperCase());const tm=authState.lastAt?new Date(authState.lastAt).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}):'';const by=authState.lastBy?(authState.lastBy.toLowerCase()===email.toLowerCase()?'you':authState.lastBy.split('@')[0]):'';const upd=by?`Synced by ${esc(by)}${tm?' · '+tm:''}`:'Live sync active';el.innerHTML=`<div class="acct-top"><div class="acct-av">${av}</div><div class="acct-meta"><div class="acct-name">${esc(title)}</div><div class="acct-mail" title="${esc(email)}">${esc(email)}</div></div></div><div class="acct-sync"><i class="acct-dot"></i><span>${upd}</span></div><button type="button" data-a="logout">Sign out</button>`}
 
 function draw(){
 if(hasCloud&&!authState.ready){$('header').hidden=true;M.innerHTML=`<div class="auth-box"><img src="${$('header img').src}" alt="Aqro"><h2>Loading Aqro Desk...</h2></div>`;return}
