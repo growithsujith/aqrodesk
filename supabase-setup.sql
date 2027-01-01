@@ -85,7 +85,12 @@ using (public.is_allowed_user())
 with check (public.is_allowed_user());
 
 -- 4. Enable Realtime so all 6 users see updates live
-alter publication supabase_realtime add table public.desk_state;
+do $$
+begin
+  alter publication supabase_realtime add table public.desk_state;
+exception
+  when duplicate_object then null;
+end $$;
 
 -- 5. Pre-authorized team emails (up to 6 total)
 insert into public.allowed_users (email, name) values
