@@ -180,7 +180,7 @@ const splitHtml=(k,tot)=>{const t=QTPL[k];if(!t)return '';const vals=calcSplit(t
 const DUR_META={'Creatives':['Deliverables / Qty','e.g. 10 Posters / 5 Reels'],'Web Development':['Scope / Timeline','e.g. 5 Pages · 2 Weeks'],'App Development':['Scope / Timeline','e.g. Android & iOS MVP'],'AI Video Production':['Duration','~40 Seconds']};
 const durMeta=s=>DUR_META[s]||['Scope / Details','e.g. Deliverables or timeline'];
 const line=(x={service:SV[0],desc:'',qty:1,rate:''})=>`<div class="g li">${field(['service','Service',SV],x.service)}<label>Description (optional)<input class="d" value="${esc(x.desc)}"></label><label>Qty<input class="q" type="number" min="1" step="any" value="${esc(x.qty??1)}" required></label><label>Rate (Rs.)<input class="p" type="number" min="0" step="any" value="${x.rate===''?'':x.rate}" required></label><button type="button" class="s" data-a="rm">Remove line</button></div>`;
-const nextNo=k=>String(Math.max(0,...D[k].map(i=>parseInt(String(i.no||'').replace(/\D/g,''))||0))+1);
+const nextNo=k=>String(D[k].length?(parseInt(String(D[k][D[k].length-1].no||'').replace(/\D/g,''))||0)+1:1);
 function docs(k){const q=k==='quotes',w=q?'quote':'invoice',e=D[k].find(x=>x.id===edit),v=e||{no:nextNo(k),date:day(),due:q?'15 days':'On receipt',status:q?'Sent':'Unpaid',tpl:SV[2],days:'14',qty:'',secs:'',qtotal:'',items:[undefined]};
 const bar=seg([['quotes','Quotes',D.quotes.length],['invoices','Invoices',D.invoices.length]],k,'doc');
 if(q){const tplKey=v.tpl||v.items?.[0]?.service||SV[2];const qt=v.qtotal!==undefined&&v.qtotal!==''?v.qtotal:(e?total(e):'');const tObj=QTPL[tplKey];
