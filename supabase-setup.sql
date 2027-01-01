@@ -35,7 +35,11 @@ create table if not exists public.desk_state (
   updated_by text
 );
 
--- 3. Enable Row Level Security (RLS)
+-- 3. Enable Row Level Security (RLS) & Table Grants
+grant usage on schema public to authenticated;
+grant select on public.allowed_users to authenticated;
+grant select, insert, update on public.desk_state to authenticated;
+
 alter table public.allowed_users enable row level security;
 alter table public.desk_state enable row level security;
 
