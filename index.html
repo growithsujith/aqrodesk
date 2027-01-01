@@ -190,7 +190,8 @@ return `<h1>Quotes &amp; Invoices</h1>${bar}<details${e?' open':''}><summary>${e
 function sheet(i,q){const s=D.set,c=D.clients.find(x=>x.name===i.client)||{},tKey=q?(i.tpl||i.items?.[0]?.service):null,t=tKey?QTPL[tKey]:null;
 const fname=`Aqro-${q?'Quote':'Invoice'}-${String(i.no||'doc').replace(/[^a-zA-Z0-9_-]/g,'')}.pdf`;
 const bar=`<p class="np" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><button data-a="pdf" data-id="${esc(fname)}">Download PDF (A4)</button> <button class="s" onclick="print()">Print</button> <button class="s" data-a="back">Back</button></p>`;
-const hdr=`<div class="top"><img src="${$('header img').src}" alt="Aqro Desk"></div>`;
+const AQRO_LOGO='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXoAAACMCAIAAAD9fvV3AAAsUUlEQVR42u1dd3xUVfY/9773pmeSTHpPSKEFQosUQQRFRNRdFVHBgqKurm0t67pW1LWtIvpb17prWetiR7GuCkjvJdQEEtL7ZCYzk5lX7v39MYDsgmRm3puScL+ffPjw+RDue+/ce773nHPvOQehmR9BkEAo2P9Bgxsfgn6Augf2/kJBPlzbxx8zPg31zcL1GqpFxnByADMRMDAwRAa81oZMmM2WvoBjP1Nbe+fYSaGUrWQGZt0wMDAwMLphYGBgdMPAwMDA6IaBgYHRDQMDA6MbBgYGBkY3DAwMfQA8E0FfBssxYWDWDQMDA0Ow1k2AuX8skzMEsLxKBmbdMDAwMDC6YWBgYHTDwMDAwOiGgYGB0Q0DAwOjGwYGBgZGNwwMDIxuGBgYGBjdMDAwMLphYGA4uaAyRTNmkxdiNkGApXswMOuGgeGEHKlX19ye5xjPMmhUgIJlG/ZvshFlunxHu9Uk0JBmmufwrlonS+RlQHDOx/3xu5gzpTUUqva7MaMbZt0wMAQC5g0xqAaL3TAwMDC6YWBgYHTDwMDAwOiGgYGB0Q0DAwOjGyYCBgYGRjcMDAz9Cv8PbAURioJAaPMAAAAASUVORK5CYII=';
+const hdr=`<div class="top"><img src="${AQRO_LOGO}" alt="Aqro"></div>`;
 const ftr=pg=>`<footer><span>Aqro &nbsp;|&nbsp; ${esc(s.web)} &nbsp;|&nbsp; ${esc(s.email)} &nbsp;|&nbsp; ${esc(s.phone)}</span>${pg?`<span>${pg}</span>`:''}</footer>`;
 if(q&&t){const tot=total(i),half=tot/2,vals=calcSplit(t.rows,tot);
 return `${bar}<div id="inv"><div class="page">${hdr}<div class="in"><p class="qtag">QUOTATION · ${esc(i.no)}</p><h3>${t.title}</h3>
