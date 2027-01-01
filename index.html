@@ -121,7 +121,7 @@ function drawAcct(){const el=$('#acct');el.hidden=false;if(!hasCloud){el.innerHT
 function draw(){
 if(hasCloud&&!authState.ready){$('header').hidden=true;M.innerHTML=`<div class="auth-box"><img src="${$('header img').src}" alt="Aqro"><h2>Loading Aqro Desk...</h2></div>`;return}
 if((hasCloud&&!authState.user)||authState.showLogin){$('header').hidden=true;M.innerHTML=`<div class="auth-box"><img src="${$('header img').src}" alt="Aqro"><h2>Sign in to Aqro Desk</h2><p>Sign in with your authorized Google account to view and update shared team data.</p><button data-a="login">Sign in with Google</button>${authState.err?`<p class="auth-err">${esc(authState.err)}</p>`:''}${!hasCloud?`<button type="button" class="s" data-a="closelogin" style="margin-top:8px">Back to preview</button>`:''}</div>`;return}
-if(hasCloud&&authState.denied){$('header').hidden=true;M.innerHTML=`<div class="auth-box"><img src="${$('header img').src}" alt="Aqro"><h2>Access Denied</h2><p><b>${esc(authState.user.email)}</b> is not in the allowed team list (max 6 users).</p><button data-a="logout">Try another Google account</button></div>`;return}
+if(hasCloud&&authState.denied){$('header').hidden=true;M.innerHTML=`<div class="auth-box"><img src="${$('header img').src}" alt="Aqro"><h2>Access Denied</h2><p><b>${esc(authState.user.email||'No email')}</b> is not in the allowed team list (max 6 users).</p>${authState.err?`<p class="auth-err">${esc(authState.err)}</p>`:''}<button data-a="logout">Try another Google account</button></div>`;return}
 $('header').hidden=false;drawAcct();
 $('nav').innerHTML=['Dashboard','Leads','Quotes','Invoices','Projects','Tasks','Clients','Packages','Settings'].map(t=>`<button class="${t===tab?'on':''}" data-a="tab" data-id="${t}">${t}</button>`).join('');
 const vk=D.quotes.some(x=>x.id===view)?'quotes':'invoices',inv=D[vk].find(x=>x.id===view);
@@ -129,9 +129,9 @@ M.innerHTML=inv?sheet(inv,vk==='quotes'):tab==='Dashboard'?dash():['Leads','Task
 
 let rtSub=null;
 async function loadCloud(){
-  const{data:allow}=await db.from('allowed_users').select('email,name').eq('email',(authState.user.email||'').toLowerCase()).maybeSingle();
-  if(!allow){authState.allowed=false;authState.denied=true;authState.ready=true;return draw()}
-  authState.allowed=true;authState.denied=false;authState.name=allow.name||'';
+  const{data:allow,error:allowErr}=await db.from('allowed_users').select('email,name').eq('email',(authState.user.email||'').toLowerCase()).maybeSingle();
+  if(!allow){authState.allowed=false;authState.denied=true;authState.err=allowErr?allowErr.message:'';authState.ready=true;return draw()}
+  authState.allowed=true;authState.denied=false;authState.err='';authState.name=allow.name||'';
   const{data:row,error}=await db.from('desk_state').select('data,updated_at,updated_by').eq('id','main').maybeSingle();
   if(!error&&row&&row.data&&Object.keys(row.data).length){D=fix(row.data);authState.lastBy=row.updated_by||'';authState.lastAt=row.updated_at||'';try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
   else if(!error&&!row){await db.from('desk_state').upsert({id:'main',data:D,updated_at:new Date().toISOString(),updated_by:authState.user.email},{onConflict:'id'})}
