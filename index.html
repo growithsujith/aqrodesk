@@ -72,7 +72,20 @@ details form{padding:4px 16px 16px}
 }
 @media screen and (max-width:760px){
 header{position:static;width:auto;flex-direction:row;align-items:center;gap:8px;padding:8px;overflow-x:auto}header img{width:76px;margin:0}nav{flex-direction:row}nav button{white-space:nowrap}
-header:not([hidden])~main{margin-left:0}main{padding:16px}.li{grid-template-columns:1fr 1fr}.acct{margin-top:0;flex-direction:row;align-items:center;padding:6px 8px;flex-shrink:0}.acct-mail,.acct-sync{display:none}.acct button{width:auto}}
+header:not([hidden])~main{margin-left:0}main{padding:14px}h1{font-size:23px}
+.li{grid-template-columns:1fr 1fr}.bar{flex-direction:column;align-items:stretch}
+.acct{margin-top:0;flex-direction:row;align-items:center;padding:6px 8px;flex-shrink:0}.acct-mail,.acct-sync{display:none}.acct button{width:auto}
+.auth-box{margin:24px auto;padding:24px 18px}
+#inv:not(.pdf-export) .page{min-height:auto}
+#inv:not(.pdf-export) .top{height:96px;padding:0 18px}
+#inv:not(.pdf-export) img{height:44px}
+#inv:not(.pdf-export) .in{padding:18px}
+#inv:not(.pdf-export) h3{font-size:22px}
+#inv:not(.pdf-export) .meta,#inv:not(.pdf-export) .meta.qmeta,#inv:not(.pdf-export) .who,#inv:not(.pdf-export) .inv-pay{grid-template-columns:1fr 1fr;gap:10px}
+#inv:not(.pdf-export) .inv-pay{grid-template-columns:1fr}
+#inv:not(.pdf-export) .qt{display:block;overflow-x:auto;white-space:nowrap}
+#inv:not(.pdf-export) .inv-sum{width:100%}
+#inv:not(.pdf-export) footer{flex-direction:column;gap:4px}}
 </style></head><body>
 <header><img src="logo.png" alt="Aqro Desk"><nav></nav><div id="acct" class="acct" hidden></div></header><main></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -282,7 +295,7 @@ if(a==='login'){if(!db){authState.err='Supabase is not configured yet. Add your 
 if(a==='logout')return db?.auth.signOut().then(()=>location.reload());
 if(a==='restore'){D=fix(pending);save();return draw()}
 if(a==='export'){const t=$('#bk');t.hidden=false;t.value=JSON.stringify(D);t.select();return say('Copy this text and save it as a .json file.')}
-if(a==='pdf'){const pages=[...document.querySelectorAll('#inv .page')];if(!pages.length||!window.html2canvas||!window.jspdf?.jsPDF){return print()}const old=b.textContent;b.textContent='Generating PDF...';b.disabled=true;(async()=>{try{const{jsPDF}=window.jspdf;const pdf=new jsPDF({unit:'mm',format:'a4',orientation:'portrait'});const host=document.createElement('div');host.id='inv';host.style.cssText='position:absolute;left:-9999px;top:0;width:794px;margin:0;background:#fff;font-family:Arimo,Arial,sans-serif';document.body.appendChild(host);for(let idx=0;idx<pages.length;idx++){const cl=pages[idx].cloneNode(true);cl.style.cssText='width:794px;min-height:1123px;margin:0;box-shadow:none;background:#fff;display:flex;flex-direction:column';host.innerHTML='';host.appendChild(cl);await Promise.all([...cl.querySelectorAll('img')].map(im=>im.complete?0:new Promise(r=>{im.onload=im.onerror=r})));const h=Math.max(1123,cl.scrollHeight);const cv=await window.html2canvas(cl,{scale:2,useCORS:true,backgroundColor:'#ffffff',width:794,height:h,windowWidth:794,scrollX:0,scrollY:0});const img=cv.toDataURL('image/jpeg',0.96);if(idx>0)pdf.addPage('a4','portrait');const ph=Math.min(297,210*h/794);pdf.addImage(img,'JPEG',0,0,210,ph)}host.remove();pdf.save(id||'Aqro-Document.pdf')}catch(err){say('PDF export failed: '+(err?.message||err))}finally{b.textContent=old;b.disabled=false}})();return}
+if(a==='pdf'){const pages=[...document.querySelectorAll('#inv .page')];if(!pages.length||!window.html2canvas||!window.jspdf?.jsPDF){return print()}const old=b.textContent;b.textContent='Generating PDF...';b.disabled=true;(async()=>{try{const{jsPDF}=window.jspdf;const pdf=new jsPDF({unit:'mm',format:'a4',orientation:'portrait'});const host=document.createElement('div');host.id='inv';host.className='pdf-export';host.style.cssText='position:absolute;left:-9999px;top:0;width:794px;margin:0;background:#fff;font-family:Arimo,Arial,sans-serif';document.body.appendChild(host);for(let idx=0;idx<pages.length;idx++){const cl=pages[idx].cloneNode(true);cl.style.cssText='width:794px;min-height:1123px;margin:0;box-shadow:none;background:#fff;display:flex;flex-direction:column';host.innerHTML='';host.appendChild(cl);await Promise.all([...cl.querySelectorAll('img')].map(im=>im.complete?0:new Promise(r=>{im.onload=im.onerror=r})));const h=Math.max(1123,cl.scrollHeight);const cv=await window.html2canvas(cl,{scale:2,useCORS:true,backgroundColor:'#ffffff',width:794,height:h,windowWidth:794,scrollX:0,scrollY:0});const img=cv.toDataURL('image/jpeg',0.96);if(idx>0)pdf.addPage('a4','portrait');const ph=Math.min(297,210*h/794);pdf.addImage(img,'JPEG',0,0,210,ph)}host.remove();pdf.save(id||'Aqro-Document.pdf')}catch(err){say('PDF export failed: '+(err?.message||err))}finally{b.textContent=old;b.disabled=false}})();return}
 if(a==='syncsoc'){const old=b.textContent;b.textContent='Syncing...';b.disabled=true;fetch('/api/social-sync').then(r=>r.json()).then(res=>{say(res.message||(res.ok?`Synced ${res.added||0} new posts.`:'Sync failed.'));if(res.ok&&res.posts){D.posts=res.posts;save();draw()}}).catch(()=>say('Sync endpoint unavailable in local preview.')).finally(()=>{b.textContent=old;b.disabled=false});return}
 if(a==='tab'){tab=id;edit=view=null}else if(a==='sub'){if(k==='doc')subDoc=id;else if(k==='soc')subSoc=id;else subWork=id;edit=view=null}else if(a==='view')view=id;else if(a==='back')view=null;else if(a==='edit'){edit=id;if(k==='quotes'||k==='invoices'){tab='Quotes & Invoices';subDoc=k}else if(k==='leads'||k==='projects'||k==='tasks'){tab='Leads & Work';subWork=k}else if(k==='posts'){tab='Social'}else{tab=k[0].toUpperCase()+k.slice(1)}}else if(a==='del'){if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Click again to delete';return}D[k]=D[k].filter(x=>x.id!==id);edit=null;save()}
 draw();scrollTo(0,0)};
